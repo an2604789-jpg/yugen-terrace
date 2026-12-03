@@ -185,23 +185,26 @@ export function drawParabolicCoins(ctx, state) {
 }
 
 export function drawPopupsAndAtmosphere(ctx, state) {
-  // Steaming mist clouds rising softly over baths & wellhead
+  // Multi-layered curling thermal vapor plumes rising smoothly over baths & wellhead
   for (const s of state.steamPuffs) {
     const p = isoToScreen(s.col, s.row, s.elev);
     const u = s.age / s.ttl;
-    const alpha = Math.sin(u * Math.PI) * 0.24;
+    const alpha = Math.sin(u * Math.PI) * 0.28;
+    const sx = p.x + s.vx * u + Math.sin(u * 5 + s.r) * 4;
+    const sy = p.y - 16 + s.vy * u;
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);
     ctx.fillStyle = '#e0fbfc';
     ctx.beginPath();
-    ctx.arc(p.x + s.vx * u, p.y - 14 + s.vy * u, s.r * (0.7 + u * 0.8), 0, Math.PI * 2);
+    ctx.arc(sx, sy, s.r * (0.75 + u * 0.85), 0, Math.PI * 2);
+    ctx.arc(sx + 5, sy - 4, s.r * (0.5 + u * 0.55), 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
 
-  // Drifting maple leaves or winter snowflakes
+  // Drifting maple leaves or winter snowflakes + gentle twilight firefly motes
   for (const l of state.leaves) {
-    const alpha = Math.min(1, 1 - l.age / l.ttl) * 0.82;
+    const alpha = Math.min(1, 1 - l.age / l.ttl) * 0.85;
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);
     ctx.fillStyle = l.isSnow ? '#dff6ff' : l.size > 4.4 ? '#e63946' : '#f3a738';
@@ -211,12 +214,27 @@ export function drawPopupsAndAtmosphere(ctx, state) {
     ctx.restore();
   }
 
-  // Crisp transaction popups cleanly elevated above each building's roof crest
+  // Soft warm firefly / lantern motes around terraces
+  if (state.month !== 2) {
+    ctx.save();
+    for (let i = 0; i < 8; i += 1) {
+      const fx = 280 + ((i * 113 + Math.floor(state.simTime * 16 + i * 29)) % 680);
+      const fy = 210 + Math.sin(state.simTime * 1.7 + i * 1.4) * 32 + (i % 3) * 95;
+      const pulse = 0.35 + 0.55 * Math.abs(Math.sin(state.simTime * 2.5 + i));
+      ctx.fillStyle = `rgba(255, 224, 130, ${pulse})`;
+      ctx.beginPath();
+      ctx.arc(fx, fy, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Crisp transaction popups cleanly elevated above upgraded roof crests
   for (const pop of state.popups) {
     const p = isoToScreen(pop.col, pop.row, pop.elev);
     const bld = state.buildings.find((b) => b.slotId === pop.slotId);
     const clearance =
-      bld?.typeId === 'ryokan_inn' ? 76 + bld.level * 22 : 66 + ((bld?.level || 1) - 1) * 8;
+      bld?.typeId === 'ryokan_inn' ? 88 + bld.level * 22 : 70 + ((bld?.level || 1) - 1) * 8;
     const u = pop.age / pop.ttl;
     const y = p.y - clearance - u * 22;
     const alpha = u > 0.72 ? 1 - (u - 0.72) / 0.28 : 1;
