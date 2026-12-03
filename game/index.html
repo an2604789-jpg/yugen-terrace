@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YUGEN TERRACE — Geothermal Mountain Onsen Tycoon</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101a28'/%3E%3Cpath d='M10 22h44v6H10zM16 14h32v5H16zM20 28v24h6V28zm18 0v24h6V28z' fill='%23e76f51'/%3E%3Ccircle cx='32' cy='42' r='6' fill='%232ec4b6'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <canvas id="terraceCanvas" width="1280" height="800" aria-label="Yugen Terrace 2.5D Resort Canvas"></canvas>
+      <header id="topStrip" class="top-strip" aria-label="Resort Telemetry"></header>
+      <aside id="liveLedger" class="live-ledger" aria-label="Live Resort Ledger"></aside>
+      <section id="slotInspector" class="slot-inspector hidden" aria-label="Building Inspector"></section>
+      <footer id="buildDock" class="build-dock" aria-label="Build Catalog"></footer>
+      <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true"></div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

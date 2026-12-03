@@ -1,0 +1,28 @@
+{
+  "width": 1280,
+  "height": 800,
+  "format": "jpeg",
+  "quality": 88,
+  "shots": [
+    {
+      "name": "1-gameplay.jpg",
+      "url": "/?shot=gameplay&seed=11",
+      "description": "Cover: Mid-run Yugen Terrace with 3 cascading volcanic terraces, glowing geothermal pipes, gondola arrival, parabolic gold coins, and active ledger"
+    },
+    {
+      "name": "2-title.jpg",
+      "url": "/?shot=title&seed=11",
+      "description": "Title screen with twilight hot-spring resort diorama and 3 starting charter options"
+    },
+    {
+      "name": "3-crew.jpg",
+      "url": "/?shot=crew&seed=11",
+      "description": "Staff roster, hiring dock, guest cohort sentiment, and category pricing matrix"
+    },
+    {
+      "name": "4-profit.jpg",
+      "url": "/?shot=profit&seed=11",
+      "description": "Month-end P&L statement with multi-month bar chart, avoidable blizzard loss diagnosis, and turnaround breakdown"
+    }
+  ]
+}
