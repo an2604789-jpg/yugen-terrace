@@ -23,13 +23,14 @@ export function spawnGuestWave(state, maxCount = 3) {
   const activeBuilt = state.buildings.filter((b) => BUILDINGS[b.typeId]?.basePrice > 0);
   if (activeBuilt.length === 0) return;
 
-  const lowerSlots = activeBuilt.filter((b) => TERRACE_SLOTS[b.slotId]?.elev === 0);
-  const entryPool = lowerSlots.length > 0 ? lowerSlots : activeBuilt;
-
   for (let i = 0; i < maxCount; i += 1) {
     if (state.guests.length >= 26) break;
     const cohort = pickGuestCohort(state);
-    const firstBld = pickWeighted(state.rng, entryPool, (b) => (cohort.favorites.includes(b.typeId) ? 2.6 : 1.0));
+    const firstBld = pickWeighted(state.rng, activeBuilt, (b) => {
+      const slot = TERRACE_SLOTS[b.slotId];
+      const tierBias = slot?.elev === 0 ? 1.55 : slot?.elev === 1 ? 1.15 : 0.9;
+      return tierBias * (cohort.favorites.includes(b.typeId) ? 2.6 : 1.0);
+    });
     const slot = TERRACE_SLOTS[firstBld.slotId];
     if (!slot) continue;
 

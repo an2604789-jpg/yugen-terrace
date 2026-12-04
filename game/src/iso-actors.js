@@ -8,10 +8,10 @@ function drawPersonSprite(ctx, x, y, options) {
   ctx.scale(1.14, 1.14);
   ctx.translate(-x, -y);
 
-  // VIP golden aura ring on ground
-  if (isVip) {
-    ctx.strokeStyle = '#d97706';
-    ctx.lineWidth = 1.8;
+  // VIP golden aura ring or Staff jade post ring on ground
+  if (isVip || hat === 'staff') {
+    ctx.strokeStyle = isVip ? '#d97706' : 'rgba(15, 118, 110, 0.65)';
+    ctx.lineWidth = isVip ? 1.8 : 1.5;
     ctx.beginPath();
     ctx.ellipse(x, y + 1, 9, 4.5, 0, 0, Math.PI * 2);
     ctx.stroke();
@@ -71,13 +71,24 @@ function drawPersonSprite(ctx, x, y, options) {
     ctx.fillStyle = '#e76f51';
     ctx.fillRect(x - 3.8, y - 20, 7.6, 3.2);
   } else if (hat === 'staff') {
-    // Artisan crisp white apron & role headband + held lantern
+    // Artisan crisp white apron, role headband & warm glowing hand lantern
     ctx.fillStyle = '#f8f3e8';
     ctx.fillRect(x - 3, y - 10, 6, 9);
     ctx.fillStyle = badge || '#2ec4b6';
     ctx.beginPath();
     ctx.roundRect(x - 5.2, y - 21.5, 10.4, 3.8, 1.5);
     ctx.fill();
+    ctx.fillStyle = 'rgba(255, 214, 102, 0.36)';
+    ctx.beginPath();
+    ctx.arc(x + 7, y - 9, 6.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffe184';
+    ctx.strokeStyle = '#7c2d12';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.arc(x + 7, y - 9, 3.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
   }
   ctx.restore();
 }
@@ -105,9 +116,9 @@ export function drawGuestsAndStaff(ctx, state) {
     const s = state.staff[idx];
     const slot = TERRACE_SLOTS[s.assignedSlotId ?? idx % TERRACE_SLOTS.length];
     if (!slot) continue;
-    const orbit = 0.28;
-    const col = slot.col + Math.cos(s.walkPhase) * orbit;
-    const row = slot.row + Math.sin(s.walkPhase) * orbit;
+    const orbit = 0.36;
+    const col = slot.col + 0.14 + Math.cos(s.walkPhase) * orbit;
+    const row = slot.row + 0.14 + Math.sin(s.walkPhase) * orbit;
     const p = isoToScreen(col, row, slot.elev);
     const role = STAFF_ROLES[s.roleId] || STAFF_ROLES.bathmaster;
 

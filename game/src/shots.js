@@ -1,3 +1,4 @@
+import { TERRACE_SLOTS } from './config.js';
 import { emitCoinArc, emitPopup, spawnGuestWave } from './customers.js';
 import { restockInventory, takeEmergencyLoan } from './economy.js';
 import { constructBuilding, startNewGame, stepSimulation, upgradeBuilding } from './simulation.js';
@@ -137,6 +138,32 @@ export function buildShotState(shotName = 'gameplay', seed = 11) {
   for (let i = 0; i < 6; i += 1) {
     stepSimulation(state, 0.25, { openProfitModal: false });
   }
+  const bridgeStrollers = [
+    { cohortId: 'vips', col: 4.58, row: 5.28, elev: 0.22, targetSlotId: 14, bounce: 0.7 },
+    { cohortId: 'couples', col: 3.80, row: 4.05, elev: 0.50, targetSlotId: 9, bounce: 1.9 },
+    { cohortId: 'hikers', col: 5.05, row: 3.62, elev: 0, targetSlotId: 12, bounce: 2.6 },
+    { cohortId: 'critics', col: 3.92, row: 2.38, elev: 1, targetSlotId: 6, bounce: 1.1 },
+    { cohortId: 'couples', col: 2.30, row: 2.35, elev: 1.50, targetSlotId: 2, bounce: 3.2 },
+  ];
+  for (const w of bridgeStrollers) {
+    const tSlot = TERRACE_SLOTS[w.targetSlotId] || { col: w.col, row: w.row, elev: w.elev };
+    state.guests.push({
+      id: state.nextEntityId++,
+      cohortId: w.cohortId,
+      col: w.col,
+      row: w.row,
+      elev: w.elev,
+      targetSlotId: w.targetSlotId,
+      targetCol: tSlot.col,
+      targetRow: tSlot.row,
+      targetElev: tSlot.elev,
+      visitsLeft: 0,
+      dwellTimer: 0,
+      serving: false,
+      bounce: w.bounce,
+      queueIndex: 0,
+    });
+  }
   state.coinArcs = [
     { id: 9101, col: 2.5, row: 0.5, elev: 2, t: 0.45, duration: 0.95, driftX: 46, peakY: 66, isVip: true },
     { id: 9102, col: 3.3, row: 3.4, elev: 1, t: 0.65, duration: 0.95, driftX: 74, peakY: 122, isVip: true },
@@ -146,7 +173,7 @@ export function buildShotState(shotName = 'gameplay', seed = 11) {
   ];
   state.popups = [];
   emitPopup(state, 9, '+$128 VIP!', 'vip');
-  emitPopup(state, 6, '+$74 TIP!', 'pos');
+  emitPopup(state, 12, '+$74 TIP!', 'pos');
   emitPopup(state, 13, '+$56', 'pos');
   return state;
 }

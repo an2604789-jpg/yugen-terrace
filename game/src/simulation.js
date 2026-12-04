@@ -8,7 +8,7 @@ import {
 import { emitPopup, spawnGuestWave, stepGuests } from './customers.js';
 import { closeMonthStatement } from './economy.js';
 import { randRange } from './random.js';
-import { computeStaffModifiers, refreshApplicants, stepStaffActors } from './staff.js';
+import { computeStaffModifiers, rebalanceStaffPost, refreshApplicants, stepStaffActors } from './staff.js';
 import { appendLedgerEntry, countBuiltByType, createInitialState, getBuildingAtSlot, getSeasonForMonth } from './state.js';
 import { recomputeThermalNetwork } from './thermal.js';
 
@@ -44,6 +44,7 @@ export function constructBuilding(state, slotId, typeId, silent = false) {
     builtDay: state.day,
   };
   state.buildings.push(building);
+  rebalanceStaffPost(state, building);
   recomputeThermalNetwork(state);
 
   if (!silent) {

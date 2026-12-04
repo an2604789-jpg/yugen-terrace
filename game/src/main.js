@@ -1,13 +1,8 @@
-import { createAudioEngine } from './audio.js';
 import { BUILDING_ORDER, STOCK_CATALOG } from './config.js';
+import { createInitialState, getBuildingAtSlot } from './state.js';
+import { cycleValveMode } from './thermal.js';
 import { restockInventory, takeEmergencyLoan } from './economy.js';
-import { renderHud } from './hud.js';
-import { drawGuestsAndStaff, drawParabolicCoins, drawPopupsAndAtmosphere } from './iso-actors.js';
-import { drawBuildingBadges, drawSortedBuildings } from './iso-buildings.js';
-import { screenToSlot } from './iso-math.js';
-import { drawTerracedWorld } from './iso-world.js';
-import { renderModal } from './panels.js';
-import { buildShotState } from './shots.js';
+import { hireApplicant, trainStaffMember } from './staff.js';
 import {
   adjustCategoryPrice,
   constructBuilding,
@@ -16,9 +11,14 @@ import {
   stepSimulation,
   upgradeBuilding,
 } from './simulation.js';
-import { hireApplicant, trainStaffMember } from './staff.js';
-import { createInitialState, getBuildingAtSlot } from './state.js';
-import { cycleValveMode } from './thermal.js';
+import { screenToSlot } from './iso-math.js';
+import { drawTerracedWorld } from './iso-world.js';
+import { drawBuildingBadges, drawSortedBuildings } from './iso-buildings.js';
+import { drawGuestsAndStaff, drawParabolicCoins, drawPopupsAndAtmosphere } from './iso-actors.js';
+import { renderHud } from './hud.js';
+import { renderModal } from './panels.js';
+import { buildShotState } from './shots.js';
+import { createAudioEngine } from './audio.js';
 
 const canvas = document.getElementById('terraceCanvas');
 const ctx = canvas.getContext('2d');

@@ -30,13 +30,13 @@ html, body {
 .hidden { display: none !important; }
 
 .top-strip {
-  position: absolute; top: 8px; left: 10px; right: 10px; height: 52px; padding: 0 9px;
+  position: absolute; top: 8px; left: 10px; right: 10px; height: 52px; padding: 0 8px;
   background: var(--lacquer); border: 1.5px solid var(--border-gold); border-radius: 12px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; z-index: 20;
   box-shadow: 0 8px 22px rgba(15, 25, 40, 0.2);
 }
 
-.strip-group { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.strip-group { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .brand-pill { display: flex; align-items: center; gap: 6px; padding-right: 7px; border-right: 1px solid var(--border-soft); }
 
 .brand-badge {
@@ -49,7 +49,7 @@ html, body {
 .brand-sub { font-size: 9px; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; }
 
 .kpi-pill {
-  display: flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 8px;
+  display: flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 8px;
   background: var(--lacquer-card); border: 1px solid var(--border-soft); white-space: nowrap;
 }
 
@@ -66,16 +66,17 @@ html, body {
 .season-tag.cold { background: rgba(3, 105, 161, 0.16); color: var(--frost); }
 
 .stock-btn {
-  display: flex; flex-direction: column; gap: 3px; width: 76px; padding: 4px 7px;
+  display: flex; flex-direction: column; gap: 1.5px; width: 82px; padding: 3px 6px;
   border-radius: 8px; background: var(--lacquer-card); border: 1px solid var(--border-soft);
   color: var(--ivory); cursor: pointer; text-align: left;
 }
 .stock-btn:hover { border-color: var(--vermilion); }
 .stock-btn.low { border-color: var(--crimson); background: #fff1f2; }
-.stock-top { display: flex; justify-content: space-between; gap: 4px; font-size: 9.5px; font-weight: 800; }
-.stock-bar { width: 100%; height: 5px; border-radius: 3px; background: rgba(24, 34, 48, 0.14); overflow: hidden; }
+.stock-top { display: flex; justify-content: space-between; gap: 4px; font-size: 9.5px; font-weight: 800; line-height: 1.05; }
+.stock-bar { width: 100%; height: 3.5px; border-radius: 3px; background: rgba(24, 34, 48, 0.14); overflow: hidden; }
 .stock-fill { height: 100%; border-radius: 3px; background: var(--jade); }
 .stock-fill.low { background: var(--crimson); }
+.stock-cost { font-size: 9.5px; font-weight: 850; color: var(--gold); line-height: 1; letter-spacing: 0.01em; }
 
 .thermal-btn {
   display: flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 8px;
@@ -91,7 +92,7 @@ html, body {
 .rep-pill { font-size: 13px; font-weight: 900; color: #92400e; background: #fef3c7; border-color: rgba(217, 119, 6, 0.4); }
 
 .ctrl-btn {
-  padding: 5px 9px; border-radius: 7px; background: #fff; border: 1px solid var(--border-soft);
+  padding: 5px 7px; border-radius: 7px; background: #fff; border: 1px solid var(--border-soft);
   color: var(--ivory); font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
 .ctrl-btn:hover { border-color: var(--vermilion); }
@@ -218,8 +219,9 @@ html, body {
 .staff-cards { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .staff-card { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 10px; background: #fff; border: 1px solid var(--border-soft); }
 .staff-avatar { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; padding: 4px; }
-.staff-name { font-size: 17px; font-weight: 950; color: var(--ivory); white-space: nowrap; }
-.staff-role { font-size: 13px; font-weight: 800; color: var(--jade); white-space: nowrap; }
+.staff-name { font-size: 15.5px; font-weight: 950; color: var(--ivory); white-space: nowrap; }
+.staff-wage { font-size: 11.5px; font-weight: 800; color: var(--gold); margin-left: 6px; }
+.staff-role { font-size: 12.5px; font-weight: 800; color: var(--jade); white-space: nowrap; }
 .staff-actions { display: flex; align-items: center; gap: 8px; }
 .big-stars { font-size: 17px; color: #d97706; letter-spacing: 1px; }
 .pill-action { padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--amber); background: #fef3c7; color: #92400e; font-size: 14px; font-weight: 950; cursor: pointer; white-space: nowrap; }

@@ -59,6 +59,7 @@ export function renderHud(state, els) {
         <button class="stock-btn${lowCls}" data-action="restock" data-stock="${key}" title="Restock ${spec.label} ($${spec.crateCost}) [${spec.hotkey}]">
           <div class="stock-top"><span>${spec.label}</span><span>${pct}%</span></div>
           <div class="stock-bar"><div class="stock-fill${lowCls}" style="width:${pct}%"></div></div>
+          <div class="stock-cost">+$${spec.crateCost} [${spec.hotkey}]</div>
         </button>`;
     })
     .join('');

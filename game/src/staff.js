@@ -2,8 +2,17 @@ import { STAFF_NAMES, STAFF_ROLES, STAFF_TRAITS, TERRACE_SLOTS } from './config.
 import { pickOne } from './random.js';
 import { appendLedgerEntry } from './state.js';
 
+const ROLE_POSTS = {
+  bathmaster: ['hinoki_bath', 'geyser_valve', 'bamboo_spa'],
+  tea_artisan: ['matcha_pavilion', 'maple_shrine'],
+  head_chef: ['izakaya_hearth'],
+  concierge: ['ryokan_inn', 'gondola_depot'],
+  botanist: ['herbal_glasshouse', 'bamboo_spa'],
+};
+
 export function refreshApplicants(state, count = 3) {
   const taken = new Set(state.staff.map((s) => s.name));
+  const hiredRoles = new Set(state.staff.map((s) => s.roleId));
   const usedRoles = new Set();
   const roleKeys = Object.keys(STAFF_ROLES);
   state.applicants = [];
@@ -13,7 +22,8 @@ export function refreshApplicants(state, count = 3) {
     const chosenName = availableNames.length > 0 ? pickOne(state.rng, availableNames) : `Artisan #${state.nextEntityId}`;
     taken.add(chosenName);
 
-    const openRoles = roleKeys.filter((r) => !usedRoles.has(r));
+    const unhiredRoles = roleKeys.filter((r) => !usedRoles.has(r) && !hiredRoles.has(r));
+    const openRoles = unhiredRoles.length > 0 ? unhiredRoles : roleKeys.filter((r) => !usedRoles.has(r));
     const rolePool = openRoles.length > 0 ? openRoles : roleKeys;
     const roleId = rolePool[(i + state.month) % rolePool.length];
     usedRoles.add(roleId);
@@ -47,7 +57,16 @@ export function hireApplicant(state, applicantId, silent = false) {
   state.monthStats.expWages += candidate.hireFee;
 
   const built = state.buildings;
-  const autoSlot = built.length > 0 ? built[state.staff.length % built.length].slotId : null;
+  const busySlots = new Set(state.staff.map((s) => s.assignedSlotId));
+  const preferredTypes = ROLE_POSTS[candidate.roleId] || [];
+  const matchedFree = built.find((b) => preferredTypes.includes(b.typeId) && !busySlots.has(b.slotId));
+  const matchedAny = built.find((b) => preferredTypes.includes(b.typeId));
+  const freeAny = built.find((b) => !busySlots.has(b.slotId));
+  const autoSlot =
+    matchedFree?.slotId ??
+    matchedAny?.slotId ??
+    freeAny?.slotId ??
+    (built.length > 0 ? built[state.staff.length % built.length].slotId : null);
   const hired = {
     ...candidate,
     assignedSlotId: autoSlot,
@@ -83,6 +102,20 @@ export function assignStaffToSlot(state, staffId, slotId) {
   if (!member) return false;
   member.assignedSlotId = slotId;
   return true;
+}
+
+export function rebalanceStaffPost(state, building) {
+  if (!building) return;
+  if (state.staff.some((s) => s.assignedSlotId === building.slotId)) return;
+  const mover = state.staff.find((s) => {
+    const prefs = ROLE_POSTS[s.roleId] || [];
+    if (!prefs.includes(building.typeId)) return false;
+    const curBld = state.buildings.find((b) => b.slotId === s.assignedSlotId);
+    return !curBld || !prefs.includes(curBld.typeId);
+  });
+  if (mover) {
+    mover.assignedSlotId = building.slotId;
+  }
 }
 
 export function computeStaffModifiers(state) {

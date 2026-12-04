@@ -66,11 +66,13 @@ function renderCrewAndPricingModal(state) {
       const role = STAFF_ROLES[s.roleId] || STAFF_ROLES.bathmaster;
       const stars = '★'.repeat(s.level) + '☆'.repeat(3 - s.level);
       const trainCost = s.level === 1 ? 140 : 220;
+      const bld = state.buildings.find((b) => b.slotId === s.assignedSlotId);
+      const postLabel = bld ? BUILDINGS[bld.typeId]?.name || 'Resort' : 'Roaming';
       return `
         <div class="staff-card">
           <div class="staff-avatar" style="background:${role.color}">${rolePortraitSvg(s.roleId)}</div>
           <div style="min-width:0">
-            <div class="staff-name">${s.name}</div>
+            <div class="staff-name">${s.name}<span class="staff-wage">$${s.wage}/d · ${postLabel}</span></div>
             <div class="staff-role">${role.title.toUpperCase()} · ${shortBoost[s.roleId] || role.boost}</div>
           </div>
           <div class="staff-actions">

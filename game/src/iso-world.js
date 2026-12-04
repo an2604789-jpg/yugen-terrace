@@ -58,82 +58,86 @@ function drawSunlitSkyAndPeaks(ctx, width, height, state) {
   // Radiant golden alpine sun & warm halo
   const sunX = 955;
   const sunY = 112;
-  const sunHalo = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 120);
+  const sunHalo = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 128);
   sunHalo.addColorStop(0, 'rgba(255, 248, 210, 0.92)');
-  sunHalo.addColorStop(0.35, 'rgba(255, 224, 130, 0.38)');
+  sunHalo.addColorStop(0.35, 'rgba(255, 224, 130, 0.36)');
   sunHalo.addColorStop(1, 'rgba(255, 224, 130, 0)');
   ctx.fillStyle = sunHalo;
   ctx.beginPath();
-  ctx.arc(sunX, sunY, 120, 0, Math.PI * 2);
+  ctx.arc(sunX, sunY, 128, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = '#fff9de';
   ctx.beginPath();
-  ctx.arc(sunX, sunY, 24, 0, Math.PI * 2);
+  ctx.arc(sunX, sunY, 23, 0, Math.PI * 2);
   ctx.fill();
 
-  // Drifting bright clouds high in open sky
+  // Stratified flat-bottomed high-altitude alpine wisps
   const clouds = [
-    { x: 185, y: 112, s: 1.0 },
-    { x: 745, y: 128, s: 0.85 },
-    { x: 1110, y: 108, s: 0.82 },
+    { x: 245, y: 108, w: 68 },
+    { x: 735, y: 122, w: 78 },
+    { x: 1110, y: 104, w: 64 },
   ];
   for (const cl of clouds) {
-    const cx = (cl.x + state.simTime * 3) % (width + 120) - 60;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    const cx = ((cl.x + state.simTime * 2.5) % (width + 140)) - 70;
+    ctx.fillStyle = 'rgba(255, 253, 246, 0.56)';
     ctx.beginPath();
-    ctx.ellipse(cx, cl.y, 44 * cl.s, 14 * cl.s, 0, 0, Math.PI * 2);
-    ctx.ellipse(cx - 20 * cl.s, cl.y + 4, 26 * cl.s, 11 * cl.s, 0, 0, Math.PI * 2);
-    ctx.ellipse(cx + 22 * cl.s, cl.y + 3, 28 * cl.s, 11 * cl.s, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, cl.y - 2, cl.w * 0.42, 8.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx - cl.w * 0.24, cl.y + 1, cl.w * 0.28, 6.2, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + cl.w * 0.26, cl.y + 1, cl.w * 0.3, 6.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(222, 239, 252, 0.34)';
+    ctx.beginPath();
+    ctx.ellipse(cx + 4, cl.y + 5, cl.w * 0.52, 4.5, 0, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Far snow-capped volcanic peaks
-  ctx.fillStyle = '#5c8ab3';
-  ctx.beginPath();
-  ctx.moveTo(0, 420);
-  ctx.lineTo(130, 240);
-  ctx.lineTo(310, 315);
-  ctx.lineTo(535, 130);
-  ctx.lineTo(790, 245);
-  ctx.lineTo(1015, 165);
-  ctx.lineTo(1280, 320);
-  ctx.lineTo(1280, 800);
-  ctx.lineTo(0, 800);
-  ctx.closePath();
-  ctx.fill();
-
-  // Natural jagged alpine snowlines descending into couloirs
-  const snowCaps = [
-    [535, 130, 464, 182, 496, 174, 514, 194, 536, 170, 566, 190, 588, 172, 616, 180],
-    [1015, 165, 958, 210, 984, 200, 1004, 218, 1028, 198, 1052, 212, 1072, 204],
-    [130, 240, 86, 278, 108, 270, 126, 286, 148, 268, 176, 278],
-  ];
-  for (const pts of snowCaps) {
-    ctx.fillStyle = '#f8fbff';
+  // Far faceted alpine ridge silhouette (light from upper-right sun)
+  const fillPoly = (pts, color) => {
+    ctx.fillStyle = color;
     ctx.beginPath();
     ctx.moveTo(pts[0], pts[1]);
     for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]);
     ctx.closePath();
     ctx.fill();
+  };
+
+  fillPoly([0, 425, 130, 244, 295, 315, 535, 132, 785, 246, 1015, 166, 1280, 315, 1280, 800, 0, 800], '#5884ad');
+
+  // Sunlit/shadow faceted faces on center & east volcanic peaks
+  fillPoly([310, 325, 535, 132, 522, 210, 548, 295, 310, 338], '#416991');
+  fillPoly([535, 132, 785, 246, 680, 312, 548, 295, 522, 210], '#74a2cc');
+  fillPoly([815, 275, 1015, 166, 1006, 238, 1020, 312, 815, 312], '#477098');
+  fillPoly([1015, 166, 1280, 315, 1280, 360, 1020, 312, 1006, 238], '#7aa7cf');
+
+  // Two-tone shaded alpine snowfields descending naturally along ridgelines
+  fillPoly([535, 132, 464, 184, 492, 178, 504, 198, 526, 184, 522, 206, 535, 196], '#c2dcf2');
+  fillPoly([535, 132, 522, 206, 535, 196, 560, 204, 578, 178, 616, 186], '#fbfdff');
+  fillPoly([1015, 166, 956, 212, 982, 204, 998, 220, 1010, 208], '#c4ddf2');
+  fillPoly([1015, 166, 1010, 208, 1032, 218, 1048, 198, 1074, 208], '#fbfdff');
+
+  // Independent wooded mountain spur for distant pagoda (no white triangle sticker)
+  fillPoly([0, 425, 92, 250, 130, 244, 124, 335, 0, 425], '#3e6276');
+  fillPoly([130, 244, 164, 252, 268, 326, 124, 335], '#5c879b');
+  ctx.fillStyle = '#334e5e';
+  ctx.fillRect(108, 242, 44, 5);
+  for (const px of [100, 110, 152, 163]) {
+    fillPoly([px, 230, px - 6, 247, px + 6, 247], '#2d5364');
   }
+  drawSunlitPagoda(ctx, 130, 243, 1.06);
 
-  drawSunlitPagoda(ctx, 130, 242, 1.12);
+  // Alpine valley mist band softening far ridge transition
+  const ridgeMist = ctx.createLinearGradient(0, 275, 0, 385);
+  ridgeMist.addColorStop(0, 'rgba(232, 244, 252, 0)');
+  ridgeMist.addColorStop(0.5, 'rgba(236, 246, 244, 0.24)');
+  ridgeMist.addColorStop(1, 'rgba(232, 244, 240, 0)');
+  ctx.fillStyle = ridgeMist;
+  ctx.fillRect(0, 275, width, 110);
 
-  // Mid forested pine foothills
-  ctx.fillStyle = '#3f6e78';
-  ctx.beginPath();
-  ctx.moveTo(0, 530);
-  ctx.lineTo(185, 342);
-  ctx.lineTo(410, 392);
-  ctx.lineTo(580, 205);
-  ctx.lineTo(855, 325);
-  ctx.lineTo(1140, 275);
-  ctx.lineTo(1280, 425);
-  ctx.lineTo(1280, 800);
-  ctx.lineTo(0, 800);
-  ctx.closePath();
-  ctx.fill();
+  // Mid forested pine foothills with sunlit east slopes
+  fillPoly([0, 530, 185, 342, 410, 392, 580, 205, 855, 325, 1140, 275, 1280, 425, 1280, 800, 0, 800], '#3b6a74');
+  fillPoly([580, 205, 855, 325, 675, 395, 580, 310], '#4d828a');
+  fillPoly([1140, 275, 1280, 425, 1120, 440, 1085, 345], '#4d828a');
 
   // Soft sunlit emerald alpine floor haze at valley bottom
   const mist = ctx.createLinearGradient(0, 500, 0, 800);
@@ -172,17 +176,91 @@ function drawTerraceDeck(ctx, centerCol, centerRow, elev, rx, ry, skirtH, isCold
     stroke: 'rgba(24, 34, 44, 0.72)',
   });
 
-  // Sunlit cream-sandstone courtyard deck inset
-  traceDiamond(ctx, c.x, c.y + skirtH * 0.15 - skirtH, rx - 14, ry - 7);
-  ctx.fillStyle = isCold ? '#dceaf2' : '#d8ceb9';
-  ctx.fill();
-  ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
+  // Sunlit cream-sandstone courtyard deck inset with isometric stone flagstones & zen gravel
+  const inRx = rx - 14;
+  const inRy = ry - 7;
   const topLeftX = c.x - rx;
   const topLeftY = c.y + skirtH * 0.15 - skirtH;
   const frontY = topLeftY + ry;
+
+  traceDiamond(ctx, c.x, topLeftY, inRx, inRy);
+  ctx.fillStyle = isCold ? '#dceaf2' : '#d8ceb9';
+  ctx.fill();
+
+  ctx.save();
+  traceDiamond(ctx, c.x, topLeftY, inRx, inRy);
+  ctx.clip();
+
+  const deckGrad = ctx.createLinearGradient(c.x + inRx * 0.5, topLeftY - inRy * 0.5, c.x - inRx * 0.5, topLeftY + inRy * 0.5);
+  deckGrad.addColorStop(0, isCold ? 'rgba(255, 255, 255, 0.30)' : 'rgba(255, 251, 238, 0.28)');
+  deckGrad.addColorStop(1, isCold ? 'rgba(90, 120, 148, 0.16)' : 'rgba(116, 98, 76, 0.15)');
+  ctx.fillStyle = deckGrad;
+  ctx.fillRect(c.x - inRx, topLeftY - inRy, inRx * 2, inRy * 2);
+
+  const pavePt = (u, v) => ({
+    x: c.x + (u - v) * inRx * 0.5,
+    y: topLeftY + (u + v) * inRy * 0.5,
+  });
+
+  // Subtle alternating limestone/warm flagstone tiles
+  const cols = 8;
+  const step = 2 / cols;
+  for (let i = 0; i < cols; i += 1) {
+    for (let j = 0; j < cols; j += 1) {
+      if ((i * 3 + j * 5 + Math.round(elev)) % 5 !== 0) continue;
+      const u0 = -1 + i * step;
+      const v0 = -1 + j * step;
+      const a = pavePt(u0, v0);
+      const b = pavePt(u0 + step, v0);
+      const d = pavePt(u0 + step, v0 + step);
+      const e = pavePt(u0, v0 + step);
+      ctx.fillStyle = (i + j) % 2 === 0 ? 'rgba(255, 250, 236, 0.13)' : 'rgba(128, 108, 84, 0.10)';
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.lineTo(d.x, d.y);
+      ctx.lineTo(e.x, e.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  // Isometric sandstone flagstone mortar seams (ishidatami)
+  ctx.strokeStyle = isCold ? 'rgba(88, 118, 145, 0.17)' : 'rgba(94, 76, 56, 0.13)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let k = 1; k < cols; k += 1) {
+    const t = -1 + k * step;
+    const p1 = pavePt(t, -1);
+    const p2 = pavePt(t, 1);
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    const q1 = pavePt(-1, t);
+    const q2 = pavePt(1, t);
+    ctx.moveTo(q1.x, q1.y);
+    ctx.lineTo(q2.x, q2.y);
+  }
+  ctx.stroke();
+
+  // Raked zen gravel ripples (karesansui) on eastern garden corner
+  const zenX = c.x + inRx * 0.42;
+  const zenY = topLeftY + inRy * 0.04;
+  ctx.strokeStyle = isCold ? 'rgba(95, 130, 155, 0.22)' : 'rgba(104, 88, 68, 0.18)';
+  ctx.lineWidth = 1;
+  for (let r = 1; r <= 3; r += 1) {
+    traceDiamond(ctx, zenX, zenY, r * 14, r * 7);
+    ctx.stroke();
+  }
+  ctx.fillStyle = isCold ? 'rgba(130, 165, 185, 0.55)' : '#7f7364';
+  ctx.beginPath();
+  ctx.ellipse(zenX, zenY, 5.5, 3, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  traceDiamond(ctx, c.x, topLeftY, inRx, inRy);
+  ctx.strokeStyle = borderColor;
+  ctx.lineWidth = 2;
+  ctx.stroke();
 
   // Geological cliff strata lines & emerald moss seams
   ctx.strokeStyle = 'rgba(42, 32, 24, 0.28)';
@@ -360,6 +438,35 @@ function drawStoneLanternsAndTrees(ctx, state) {
         ctx.ellipse(f.x + cl.dx, f.y + cl.dy, cl.r * 1.18, cl.r * 0.8, 0, 0, Math.PI * 2);
         ctx.fill();
       }
+    }
+    ctx.restore();
+  }
+
+  // Delicate outer-rim bamboo stalks & mossy stone tufts framing open courtyard borders
+  const bambooSpots = [
+    isoToScreen(-0.45, 0.55, 2),
+    isoToScreen(2.75, 1.45, 2),
+    isoToScreen(3.95, 0.65, 1),
+    isoToScreen(4.78, 2.38, 1),
+    isoToScreen(5.95, 4.45, 0),
+  ];
+  for (const bm of bambooSpots) {
+    ctx.save();
+    ctx.fillStyle = season.isCold ? 'rgba(92, 148, 136, 0.45)' : 'rgba(62, 136, 74, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(bm.x, bm.y + 1, 9, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    for (const [dx, h] of [[-3.5, 16], [0, 21], [3.5, 14]]) {
+      ctx.strokeStyle = season.isCold ? '#4d8278' : '#2d7a47';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(bm.x + dx, bm.y);
+      ctx.lineTo(bm.x + dx * 1.15, bm.y - h);
+      ctx.stroke();
+      ctx.fillStyle = season.isCold ? '#8abdb2' : '#40916c';
+      ctx.beginPath();
+      ctx.ellipse(bm.x + dx * 1.15, bm.y - h - 1.5, 4, 1.8, 0.3, 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.restore();
   }
