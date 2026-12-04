@@ -4,18 +4,21 @@ import { isoToScreen, sortDepth } from './iso-math.js';
 function drawPersonSprite(ctx, x, y, options) {
   const { coat, headColor, hat, isVip, badge } = options;
   ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(1.14, 1.14);
+  ctx.translate(-x, -y);
 
   // VIP golden aura ring on ground
   if (isVip) {
-    ctx.strokeStyle = 'rgba(255, 209, 102, 0.85)';
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.ellipse(x, y + 1, 9, 4.5, 0, 0, Math.PI * 2);
     ctx.stroke();
   }
 
   // Contact shadow
-  ctx.fillStyle = 'rgba(5, 10, 18, 0.45)';
+  ctx.fillStyle = 'rgba(20, 32, 44, 0.35)';
   ctx.beginPath();
   ctx.ellipse(x, y + 1, 6.5, 3, 0, 0, Math.PI * 2);
   ctx.fill();
@@ -143,7 +146,7 @@ export function drawParabolicCoins(ctx, state) {
     const y = inv * inv * p0y + 2 * inv * u * p1y + u * u * p2y;
 
     const alpha = u > 0.82 ? 1 - (u - 0.82) / 0.18 : 1;
-    const radius = c.isVip ? 11.5 : 10;
+    const radius = c.isVip ? 12 : 10.5;
 
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);
@@ -154,29 +157,23 @@ export function drawParabolicCoins(ctx, state) {
       const ti = 1 - tu;
       const tx = ti * ti * p0x + 2 * ti * tu * p1x + tu * tu * p2x;
       const ty = ti * ti * p0y + 2 * ti * tu * p1y + tu * tu * p2y;
-      ctx.fillStyle = `rgba(255, 209, 102, ${0.75 - k * 0.15})`;
+      ctx.fillStyle = `rgba(245, 158, 11, ${0.88 - k * 0.16})`;
       ctx.beginPath();
-      ctx.arc(tx, ty, 4.2 - k * 0.7, 0, Math.PI * 2);
+      ctx.arc(tx, ty, 4.6 - k * 0.7, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Soft coin outer glow
-    ctx.fillStyle = 'rgba(255, 209, 102, 0.35)';
-    ctx.beginPath();
-    ctx.arc(x, y, radius + 4, 0, Math.PI * 2);
-    ctx.fill();
-
     // Crisp embossed gold coin with '$'
-    ctx.fillStyle = '#ffd166';
-    ctx.strokeStyle = '#6e4107';
-    ctx.lineWidth = 2;
+    ctx.fillStyle = '#fbbf24';
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#3d2202';
-    ctx.font = `950 ${c.isVip ? 13 : 11.5}px "Segoe UI", sans-serif`;
+    ctx.fillStyle = '#451a03';
+    ctx.font = `950 ${c.isVip ? 13.5 : 12}px "Segoe UI", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('$', x, y + 0.5);
@@ -185,16 +182,16 @@ export function drawParabolicCoins(ctx, state) {
 }
 
 export function drawPopupsAndAtmosphere(ctx, state) {
-  // Multi-layered curling thermal vapor plumes rising smoothly over baths & wellhead
+  // Steaming white vapor plumes rising smoothly over baths & wellhead
   for (const s of state.steamPuffs) {
     const p = isoToScreen(s.col, s.row, s.elev);
     const u = s.age / s.ttl;
-    const alpha = Math.sin(u * Math.PI) * 0.28;
+    const alpha = Math.sin(u * Math.PI) * 0.42;
     const sx = p.x + s.vx * u + Math.sin(u * 5 + s.r) * 4;
-    const sy = p.y - 16 + s.vy * u;
+    const sy = p.y - 18 + s.vy * u;
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);
-    ctx.fillStyle = '#e0fbfc';
+    ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.arc(sx, sy, s.r * (0.75 + u * 0.85), 0, Math.PI * 2);
     ctx.arc(sx + 5, sy - 4, s.r * (0.5 + u * 0.55), 0, Math.PI * 2);
@@ -202,59 +199,59 @@ export function drawPopupsAndAtmosphere(ctx, state) {
     ctx.restore();
   }
 
-  // Drifting maple leaves or winter snowflakes + gentle twilight firefly motes
+  // Drifting autumn maple leaves or crisp snowflakes
   for (const l of state.leaves) {
-    const alpha = Math.min(1, 1 - l.age / l.ttl) * 0.85;
+    const alpha = Math.min(1, 1 - l.age / l.ttl) * 0.9;
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);
-    ctx.fillStyle = l.isSnow ? '#dff6ff' : l.size > 4.4 ? '#e63946' : '#f3a738';
+    ctx.fillStyle = l.isSnow ? '#ffffff' : l.size > 4.4 ? '#c1121f' : '#e85d04';
     ctx.beginPath();
     ctx.ellipse(l.x, l.y, l.size, l.isSnow ? l.size : l.size * 0.55, l.age * 2.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
 
-  // Soft warm firefly / lantern motes around terraces
+  // Sunlit golden petal glints around terraces
   if (state.month !== 2) {
     ctx.save();
     for (let i = 0; i < 8; i += 1) {
       const fx = 280 + ((i * 113 + Math.floor(state.simTime * 16 + i * 29)) % 680);
       const fy = 210 + Math.sin(state.simTime * 1.7 + i * 1.4) * 32 + (i % 3) * 95;
-      const pulse = 0.35 + 0.55 * Math.abs(Math.sin(state.simTime * 2.5 + i));
-      ctx.fillStyle = `rgba(255, 224, 130, ${pulse})`;
+      const pulse = 0.4 + 0.5 * Math.abs(Math.sin(state.simTime * 2.5 + i));
+      ctx.fillStyle = `rgba(255, 215, 90, ${pulse})`;
       ctx.beginPath();
-      ctx.arc(fx, fy, 2.2, 0, Math.PI * 2);
+      ctx.arc(fx, fy, 2.4, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
   }
 
-  // Crisp transaction popups cleanly elevated above upgraded roof crests
+  // High-contrast crisp transaction popups cleanly above 1.16x roofs
   for (const pop of state.popups) {
     const p = isoToScreen(pop.col, pop.row, pop.elev);
     const bld = state.buildings.find((b) => b.slotId === pop.slotId);
     const clearance =
-      bld?.typeId === 'ryokan_inn' ? 88 + bld.level * 22 : 70 + ((bld?.level || 1) - 1) * 8;
+      bld?.typeId === 'ryokan_inn' ? 98 + bld.level * 25 : 80 + ((bld?.level || 1) - 1) * 8;
     const u = pop.age / pop.ttl;
     const y = p.y - clearance - u * 22;
     const alpha = u > 0.72 ? 1 - (u - 0.72) / 0.28 : 1;
 
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);
-    ctx.font = '900 12.5px "Segoe UI", sans-serif';
-    const w = Math.max(54, ctx.measureText(pop.text).width + 14);
+    ctx.font = '900 13px "Segoe UI", sans-serif';
+    const w = Math.max(58, ctx.measureText(pop.text).width + 16);
 
-    ctx.fillStyle = 'rgba(11, 18, 30, 0.9)';
+    ctx.fillStyle = 'rgba(253, 249, 240, 0.96)';
     ctx.strokeStyle =
-      pop.tone === 'vip' ? '#ffd166' : pop.tone === 'cold' ? '#6ccff6' : pop.tone === 'neg' ? '#ef476f' : '#3dd598';
-    ctx.lineWidth = 1.5;
+      pop.tone === 'vip' ? '#b45309' : pop.tone === 'cold' ? '#0369a1' : pop.tone === 'neg' ? '#be123c' : '#047857';
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(p.x - w * 0.5, y - 10, w, 20, 6);
+    ctx.roundRect(p.x - w * 0.5, y - 10.5, w, 21, 6.5);
     ctx.fill();
     ctx.stroke();
 
     ctx.fillStyle =
-      pop.tone === 'vip' ? '#ffd166' : pop.tone === 'cold' ? '#9be3ff' : pop.tone === 'neg' ? '#ff8fa8' : '#3dd598';
+      pop.tone === 'vip' ? '#92400e' : pop.tone === 'cold' ? '#0369a1' : pop.tone === 'neg' ? '#be123c' : '#047857';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(pop.text, p.x, y + 0.5);

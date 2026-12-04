@@ -377,28 +377,28 @@ function drawLevelBadge(ctx, x, y, building) {
   const isRyokan = building.typeId === 'ryokan_inn';
   const isPagoda = building.typeId === 'matcha_pavilion' && building.level >= 2;
   const topOffset = isRyokan
-    ? 50 + building.level * 22
+    ? 58 + building.level * 25
     : isPagoda
-      ? 52 + (building.level - 1) * 6
-      : 42 + (building.level - 1) * 7;
-  const bx = building.slotId === 5 ? x - 14 : x;
+      ? 60 + (building.level - 1) * 7
+      : 48 + (building.level - 1) * 8;
+  const bx = building.slotId === 5 ? x - 16 : x;
   const by = y - topOffset;
 
   ctx.save();
-  ctx.font = '900 8.5px "Segoe UI", sans-serif';
-  const w = Math.max(40, ctx.measureText(label).width + 10);
-  ctx.fillStyle = building.level === 3 ? '#ffd166' : 'rgba(12, 20, 32, 0.92)';
-  ctx.strokeStyle = building.level === 3 ? '#fff' : '#f4d58d';
-  ctx.lineWidth = 1.2;
+  ctx.font = '900 9px "Segoe UI", sans-serif';
+  const w = Math.max(42, ctx.measureText(label).width + 10);
+  ctx.fillStyle = building.level === 3 ? '#f59e0b' : 'rgba(253, 249, 240, 0.96)';
+  ctx.strokeStyle = building.level === 3 ? '#78350f' : '#1e293b';
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.roundRect(bx - w / 2, by - 8, w, 14, 4);
+  ctx.roundRect(bx - w / 2, by - 8, w, 15, 4.5);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = building.level === 3 ? '#101a28' : '#ffd166';
+  ctx.fillStyle = building.level === 3 ? '#1e1b18' : '#1e293b';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(label, bx, by - 0.5);
+  ctx.fillText(label, bx, by);
   ctx.restore();
 }
 
@@ -424,11 +424,14 @@ export function drawSortedBuildings(ctx, state) {
     const p = isoToScreen(slot.col, slot.row, slot.elev);
 
     ctx.save();
-    ctx.fillStyle = 'rgba(5, 10, 18, 0.5)';
+    ctx.fillStyle = 'rgba(20, 34, 44, 0.34)';
     ctx.beginPath();
-    ctx.ellipse(p.x + 2, p.y + 7, 40, 19, 0, 0, Math.PI * 2);
+    ctx.ellipse(p.x + 3, p.y + 8, 46, 22, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.restore();
+
+    ctx.translate(p.x, p.y);
+    ctx.scale(1.16, 1.16);
+    ctx.translate(-p.x, -p.y);
 
     if (bld.typeId === 'hinoki_bath') drawHinokiBath(ctx, p.x, p.y, bld.level, state);
     else if (bld.typeId === 'matcha_pavilion') drawMatchaPavilion(ctx, p.x, p.y, bld.level, state);
@@ -439,5 +442,6 @@ export function drawSortedBuildings(ctx, state) {
     else if (bld.typeId === 'gondola_depot') drawGondolaDepot(ctx, p.x, p.y, bld.level, state);
     else if (bld.typeId === 'maple_shrine') drawMapleShrine(ctx, p.x, p.y, bld.level);
     else if (bld.typeId === 'ryokan_inn') drawRyokanInn(ctx, p.x, p.y, bld.level);
+    ctx.restore();
   }
 }

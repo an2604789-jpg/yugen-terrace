@@ -138,11 +138,11 @@ export function buildShotState(shotName = 'gameplay', seed = 11) {
     stepSimulation(state, 0.25, { openProfitModal: false });
   }
   state.coinArcs = [
-    { id: 9101, col: 1.2, row: 0.1, elev: 2, t: 0.45, duration: 0.95, driftX: 46, peakY: 96, isVip: true },
-    { id: 9102, col: 3.3, row: 3.4, elev: 1, t: 0.65, duration: 0.95, driftX: 74, peakY: 132, isVip: true },
-    { id: 9103, col: 3.3, row: 1.9, elev: 1, t: 0.35, duration: 0.95, driftX: -52, peakY: 88, isVip: false },
-    { id: 9104, col: 4.3, row: 4.2, elev: 0, t: 0.38, duration: 0.95, driftX: 50, peakY: 84, isVip: false },
-    { id: 9105, col: 1.1, row: 4.3, elev: 1, t: 0.46, duration: 0.95, driftX: -54, peakY: 90, isVip: false },
+    { id: 9101, col: 2.5, row: 0.5, elev: 2, t: 0.45, duration: 0.95, driftX: 46, peakY: 66, isVip: true },
+    { id: 9102, col: 3.3, row: 3.4, elev: 1, t: 0.65, duration: 0.95, driftX: 74, peakY: 122, isVip: true },
+    { id: 9103, col: 3.3, row: 1.9, elev: 1, t: 0.35, duration: 0.95, driftX: -52, peakY: 82, isVip: false },
+    { id: 9104, col: 4.3, row: 4.2, elev: 0, t: 0.38, duration: 0.95, driftX: 52, peakY: 82, isVip: false },
+    { id: 9105, col: 1.1, row: 4.3, elev: 1, t: 0.46, duration: 0.95, driftX: -54, peakY: 84, isVip: false },
   ];
   state.popups = [];
   emitPopup(state, 9, '+$128 VIP!', 'vip');

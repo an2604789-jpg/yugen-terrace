@@ -106,10 +106,10 @@ function renderCrewAndPricingModal(state) {
     .join('');
 
   const cohortScores = [
-    { c: GUEST_COHORTS.vips, pct: Math.min(98, Math.round(state.reputation + 10)), avg: '$124' },
-    { c: GUEST_COHORTS.couples, pct: Math.min(96, Math.round(state.reputation + 6)), avg: '$78' },
-    { c: GUEST_COHORTS.critics, pct: Math.min(95, Math.round(state.thermal.pressurePct * 0.9)), avg: '$62' },
-    { c: GUEST_COHORTS.hikers, pct: Math.min(97, Math.round(78 + state.buildings.length * 1.4)), avg: '$44' },
+    { c: GUEST_COHORTS.vips, ink: '#92400e', fill: '#d97706', pct: Math.min(98, Math.round(state.reputation + 10)), avg: '$124' },
+    { c: GUEST_COHORTS.couples, ink: '#c2410c', fill: '#ea580c', pct: Math.min(96, Math.round(state.reputation + 6)), avg: '$78' },
+    { c: GUEST_COHORTS.critics, ink: '#0369a1', fill: '#0284c7', pct: Math.min(95, Math.round(state.thermal.pressurePct * 0.9)), avg: '$62' },
+    { c: GUEST_COHORTS.hikers, ink: '#047857', fill: '#059669', pct: Math.min(97, Math.round(78 + state.buildings.length * 1.4)), avg: '$44' },
   ];
 
   const cohortHtml = cohortScores
@@ -117,11 +117,11 @@ function renderCrewAndPricingModal(state) {
       (row) => `
       <div class="cohort-row">
         <div class="cohort-top">
-          <span style="color:${row.c.color}">${row.c.name}</span>
+          <span style="color:${row.ink}">${row.c.name}</span>
           <span>${row.pct}% HAPPY · ${row.avg} AVG</span>
         </div>
         <div class="cohort-track">
-          <div class="cohort-fill" style="width:${row.pct}%;background:${row.c.color}"></div>
+          <div class="cohort-fill" style="width:${row.pct}%;background:${row.fill}"></div>
         </div>
       </div>
     `,
@@ -186,23 +186,23 @@ function buildSvgProfitChart(history) {
       const barH = Math.max(14, Math.round(Math.abs(r.netProfit) * scale));
       const pos = r.netProfit >= 0;
       const y = pos ? zeroY - barH : zeroY;
-      const fill = pos ? (i === rows.length - 1 ? '#3dd598' : '#2ec4b6') : '#ef476f';
+      const fill = pos ? (i === rows.length - 1 ? '#059669' : '#0d9488') : '#dc2626';
       const label = `${pos ? '+' : '-'}$${Math.abs(r.netProfit).toLocaleString()}`;
       const labelY = pos ? y - 10 : y + barH + 22;
 
       return `
         <g>
           <rect x="${cx - barW / 2}" y="${y}" width="${barW}" height="${barH}" rx="8" fill="${fill}" />
-          <text x="${cx}" y="${labelY}" text-anchor="middle" fill="${pos ? '#3dd598' : '#ff7b9a'}" font-size="23" font-weight="900">${label}</text>
-          <text x="${cx}" y="${h - 8}" text-anchor="middle" fill="#f4d58d" font-size="18" font-weight="900">M${r.month}</text>
+          <text x="${cx}" y="${labelY}" text-anchor="middle" fill="${pos ? '#047857' : '#be123c'}" font-size="23" font-weight="900">${label}</text>
+          <text x="${cx}" y="${h - 8}" text-anchor="middle" fill="#1e293b" font-size="18" font-weight="900">M${r.month}</text>
         </g>
       `;
     })
     .join('');
 
   return `
-    <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:192px;background:rgba(10,18,28,0.85);border-radius:12px;border:1px solid rgba(255,255,255,0.12)">
-      <line x1="20" y1="${zeroY}" x2="${w - 20}" y2="${zeroY}" stroke="rgba(244,213,141,0.45)" stroke-width="2" stroke-dasharray="6 4"/>
+    <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:192px;background:#fffaf0;border-radius:12px;border:1.5px solid rgba(168,118,52,0.45)">
+      <line x1="20" y1="${zeroY}" x2="${w - 20}" y2="${zeroY}" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
       ${bars}
     </svg>
   `;
